@@ -22,5 +22,8 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
+          sonar.organization: alu0101547619 
+          sonar.projectKey: Proyecto-E04-Copia
+
           sonar.branch.name: ${{ github.event.inputs.branch }} 
           projectBaseDir: Proyecto-E04
