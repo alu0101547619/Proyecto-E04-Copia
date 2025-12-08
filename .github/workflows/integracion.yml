@@ -1,11 +1,10 @@
-
 name: Analisis Manual de SonarCloud
 
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Rama a analizar '
+        description: 'Rama a analizar (ej. dev)'
         required: true
         default: 'dev'
 
@@ -17,11 +16,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 
-          ref: ${{ github.event.inputs.branch }}
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@v2.2.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          projectBaseDir: proyecto-04
+          sonar.branch.name: ${{ github.event.inputs.branch }} 
+          projectBaseDir: Proyecto-E04
